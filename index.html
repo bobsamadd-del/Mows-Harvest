@@ -19,7 +19,7 @@
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Lato', sans-serif; color: var(--text-dark);
-            background-image: url('./ChatGPT Image Aug 15, 2025, 08_47_50 PM.jpg');
+            background-image: url('./background.jpg');
             background-size: cover; background-position: center; background-attachment: fixed; overflow-x: hidden;
         }
         body.editor-mode .editor-controls { display: flex !important; }
@@ -34,10 +34,40 @@
         .cart-btn { background-color: white; color: var(--primary-green); position: relative; font-size: 1.2rem; }
         #cart-badge { position: absolute; top: -5px; right: -8px; background-color: #E53935; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.8rem; display: flex; justify-content: center; align-items: center; font-weight: bold; }
         .language-toggle { background-color: white; color: var(--dark-green); }
-        .hero-section { height: 60vh; min-height: 400px; background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('./hero_blurred.jpg'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; color: white; text-align: center; margin-bottom: 2rem; }
+        .hero-section { height: 60vh; min-height: 400px; background-image: linear-gradient(to bottom, var(--primary-green), var(--dark-green)); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; color: white; text-align: center; margin-bottom: 2rem; }
         .hero-logo-container { position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 20px; }
         .hero-logo { width: 250px; }
         .hero-text h1 { font-size: 3.5rem; font-weight: 900; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+        .cta-btn {
+            background-color: white;
+            color: var(--dark-green);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        .cta-btn:hover {
+            background-color: var(--light-green);
+            transform: translateY(-2px);
+        }
+        .trust-signals {
+            margin-top: 2rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .trust-signals i {
+            color: var(--light-green);
+            margin-right: 0.5rem;
+        }
 
         .exotics-carousel { position: relative; overflow: hidden; }
         .carousel-track-container { overflow: hidden; width: 100%; }
@@ -46,9 +76,9 @@
         .carousel-item:hover { transform: scale(1.05); }
         .carousel-item img { width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow); display: block; pointer-events: none; }
         .carousel-item p { text-align: center; margin-top: 10px; font-weight: 700; color: var(--text-dark); font-size: 1.1rem; pointer-events: none; }
-        .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(255,255,255,0.8); border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
-        .carousel-arrow.prev { left: -10px; }
-        .carousel-arrow.next { right: -10px; }
+        .exotics-carousel:hover .carousel-track {
+            animation-play-state: paused;
+        }
 
         #search-bar { width: 100%; padding: 15px; font-size: 1.1rem; border: 2px solid var(--border-color); border-radius: 50px; margin-bottom: 2rem; }
         .category-accordion-header { background-color: var(--primary-green); color: white; padding: 15px 25px; border-radius: var(--border-radius); cursor: pointer; font-size: 1.5rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
@@ -69,39 +99,76 @@
         @media (max-width: 480px) { .product-grid { column-count: 1; } }
 
         .product-card {
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 0.5rem; /* Smaller padding */
-            display: inline-block; /* Required for column layout */
-            width: 100%; /* Required for column layout */
-            margin-bottom: 0.75rem; /* Space between items in a column */
-            text-align: center;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
+            background-color: transparent;
+            width: 100%;
+            perspective: 1000px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
             cursor: pointer;
-            -webkit-column-break-inside: avoid; /* Prevent breaking inside a card */
+            -webkit-column-break-inside: avoid;
             page-break-inside: avoid;
             break-inside: avoid;
         }
+        .product-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 250px; /* Give the card a default height */
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+        }
+        .product-card.is-flipped .product-card-inner {
+            transform: rotateY(180deg);
+        }
+        .product-card-front, .product-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .product-card-back {
+            transform: rotateY(180deg);
+            justify-content: center;
+            gap: 10px;
+        }
+        .product-notes-text { font-size: 0.8rem; text-align: center; }
+        .flip-btn, .notes-btn {
+            position: absolute;
+            top: 5px;
+            border: none;
+            background: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 5;
+        }
+        .notes-btn { right: 5px; color: var(--primary-green); }
+        .flip-btn.back { left: 5px; }
         .product-card.expanded, .product-card.highlight { border-color: var(--dark-green); transform: scale(1.03); }
         .product-card.expanded { cursor: default; }
-        .product-card img { width: 100%; height: 70px; object-fit: contain; margin-bottom: 0.25rem; border-radius: 5px; }
+        .product-card img { width: 100%; height: 105px; object-fit: contain; margin-bottom: 0.25rem; border-radius: 5px; } /* Half size image */
         .product-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.1rem; }
-        .product-price { font-size: 0.9rem; color: var(--dark-green); margin-bottom: 0.1rem; display: flex; flex-direction: column; align-items: center; min-height: 3em; justify-content: center; }
-        .original-price { text-decoration: line-through; color: var(--text-light); font-size: 0.75rem; }
-        .discounted-price { font-weight: 700; font-size: 0.9rem; }
-        .discount-tag { background-color: #E53935; color: white; font-size: 0.7rem; font-weight: 700; padding: 1px 4px; border-radius: 4px; margin-bottom: 2px; }
+        .product-price { font-size: 0.8rem; color: var(--dark-green); margin-bottom: 0.1rem; display: flex; flex-direction: row; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0.3rem; min-height: 2em; }
+        .original-price { text-decoration: line-through; color: var(--text-light); font-size: 0.7rem; }
+        .discounted-price { font-weight: 700; font-size: 0.8rem; }
+        .discount-tag { background-color: #E53935; color: white; font-size: 0.7rem; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
         .product-origin { font-size: 0.75rem; color: var(--text-light); min-height: 1em; }
 
         .product-details-expandable { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
-        .product-card.expanded .product-details-expandable { max-height: 250px; }
+        .product-card.expanded .product-details-expandable { max-height: 500px; } /* Increased height to ensure content fits */
         .product-controls { display: grid; gap: 5px; text-align: left; padding-top: 0.5rem; border-top: 1px solid var(--border-color); margin-top: 0.5rem; }
-        .control-group { display: flex; justify-content: space-between; align-items: center; }
-        .control-group label { font-weight: 700; font-size: 0.8rem; }
+        .control-group { display: flex; justify-content: center; align-items: center; } /* Centered controls */
         .weight-control { display: flex; align-items: center; gap: 3px; }
         .weight-btn { background: var(--light-green); border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 1rem; line-height: 1; }
-        .weight-value { font-weight: 700; min-width: 45px; text-align: center; font-size: 0.8rem; }
+        .weight-value { font-weight: 700; min-width: 50px; text-align: center; font-size: 0.8rem; }
         .add-to-cart-btn { background-color: var(--primary-green); color: white; padding: 8px; border: none; border-radius: 50px; font-size: 0.8rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 0.5rem; }
 
         .editor-controls { display: none; border-top: 1px solid var(--border-color); margin-top: 1rem; padding-top: 1rem; gap: 10px; flex-direction: column; align-items: stretch; text-align: left;}
@@ -144,8 +211,26 @@
         .about-us-header.active i { transform: rotate(180deg); }
         .about-us-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; margin-top: 1rem; }
 
+        .promise-section { text-align: center; }
+        .promise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .promise-item i { font-size: 3rem; color: var(--primary-green); margin-bottom: 1rem; }
+        .promise-item h3 { font-size: 1.5rem; font-weight: 700; color: var(--dark-green); margin-bottom: 0.5rem; }
+        .promise-item p { color: var(--text-light); }
+
         .footer { text-align: center; padding: 2rem; background: var(--dark-green); color: white; margin-top: 2rem; }
         .footer a { color: var(--light-green); text-decoration: none; }
+        .footer-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        .footer-btn:hover { background-color: #C8E6C9; color: var(--dark-green); }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
         .modal-overlay.active { opacity: 1; visibility: visible; }
@@ -174,6 +259,12 @@
         .location-group { display: flex; gap: 5px; }
         .location-group input { flex-grow: 1; }
         .location-group button { flex-shrink: 0; padding: 0 15px; background: var(--primary-green); color: white; border: none; border-radius: 5px; cursor: pointer;}
+
+        #card-details-form { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        #card-details-form input { width: 100%; }
+        #card-number-input { grid-column: 1 / -1; }
+
+        .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; padding: 0 0.5rem; }
         .cart-checkout-btn { width: 100%; padding: 15px; background: var(--dark-green); color: white; font-size: 1.2rem; border: none; border-radius: 5px; cursor: pointer; }
     </style>
 </head>
@@ -189,18 +280,25 @@
 
     <section class="hero-section">
         <div class="hero-logo-container"><img src="./logo_web.png" alt="Mow's Harvest Logo" class="hero-logo"></div>
-        <div class="hero-text"><h1 data-lang-en="Freshness Delivered, Fast." data-lang-ar="نضارة تصلك بسرعة."></h1></div>
+        <div class="hero-text">
+            <h1 data-lang-en="The Art of Freshness. Delivered." data-lang-ar="فن النضارة. يصلك."></h1>
+            <p data-lang-en="Experience the UAE's finest selection of hand-picked produce, from trusted local and international farms to your table in minutes." data-lang-ar="جرب أفضل تشكيلة من المنتجات المنتقاة بعناية في الإمارات، من مزارع محلية وعالمية موثوقة إلى مائدتك في دقائق." style="font-size: 1.5rem; margin-top: 1rem; max-width: 600px;"></p>
+            <button class="cta-btn" id="shop-the-harvest-btn" data-lang-en="Shop The Harvest" data-lang-ar="تسوق المحصول"></button>
+            <div class="trust-signals">
+                <span><i class="fas fa-check-circle"></i> Organic Certified</span>
+                <span><i class="fas fa-check-circle"></i> Same-Day Delivery</span>
+                <span><i class="fas fa-check-circle"></i> Quality Guaranteed</span>
+            </div>
+        </div>
     </section>
 
     <main class="container">
         <section class="section-card">
             <h2 data-lang-en="Today's Exotics" data-lang-ar="غرائب اليوم"></h2>
             <div class="exotics-carousel">
-                <button class="carousel-arrow prev"><i class="fas fa-chevron-left"></i></button>
                 <div class="carousel-track-container">
                     <div class="carousel-track" id="exotics-carousel-track"></div>
                 </div>
-                <button class="carousel-arrow next"><i class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
@@ -222,7 +320,15 @@
                         <option value="vegetables" data-lang-en="Vegetables" data-lang-ar="خضروات"></option>
                         <option value="organic_fruits" data-lang-en="Organic Fruits" data-lang-ar="فواكه عضوية"></option>
                         <option value="organic_vegetables" data-lang-en="Organic Vegetables" data-lang-ar="خضروات عضوية"></option>
+                        <option value="herbs_and_greens" data-lang-en="Herbs and Greens" data-lang-ar="أعشاب وخضروات ورقية">Herbs and Greens</option>
+                        <option value="organic_herbs_and_greens" data-lang-en="Organic Herbs and Greens" data-lang-ar="أعشاب وخضروات ورقية عضوية">Organic Herbs and Greens</option>
                     </select>
+                    <div id="unit-form-group" style="display: none;">
+                        <select name="unit">
+                            <option value="bunch">per Bunch</option>
+                            <option value="piece">per Piece</option>
+                        </select>
+                    </div>
                     <input type="file" name="image" accept="image/*">
                     <input type="number" name="discount" placeholder="Discount (%)" min="0" max="100" value="0" step="1">
                     <button type="submit" data-lang-en="Add Product" data-lang-ar="إضافة المنتج"></button>
@@ -242,7 +348,8 @@
         </section>
 
         <section class="section-card share-section">
-            <h2 data-lang-en="Share with Friends" data-lang-ar="شارك مع الأصدقاء"></h2>
+            <h2 data-lang-en="Share the Freshness" data-lang-ar="شارك النضارة"></h2>
+            <p data-lang-en="Love our quality? Share the link with your friends and family." data-lang-ar="أعجبتك جودتنا؟ شارك الرابط مع أصدقائك وعائلتك." style="margin-bottom: 1.5rem; color: var(--text-light);"></p>
             <div class="share-buttons">
                 <a href="#" id="whatsapp-share-btn" class="share-btn whatsapp-share" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
                 <button id="copy-link-btn" class="share-btn copy-link"><i class="fas fa-copy"></i> <span data-lang-en="Copy Link" data-lang-ar="نسخ الرابط"></span></button>
@@ -256,11 +363,33 @@
             </div>
             <div class="about-us-content" id="about-us-content"><p></p></div>
         </section>
+
+        <section class="section-card promise-section">
+            <h2 data-lang-en="The Mow's Harvest Circle" data-lang-ar="دائرة حصاد مو"></h2>
+            <div class="promise-grid">
+                <div class="promise-item">
+                    <i class="fas fa-leaf"></i>
+                    <h3 data-lang-en="Peak Freshness" data-lang-ar="قمة النضارة"></h3>
+                    <p data-lang-en="Sourced daily for flavor that inspires." data-lang-ar="تُحصَد يوميًا لنكهة تلهم."></p>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3 data-lang-en="Effortless Convenience" data-lang-ar="راحة بلا مجهود"></h3>
+                    <p data-lang-en="Your market haul, delivered to your door in minutes." data-lang-ar="مشترياتك من السوق، تصل إلى بابك في دقائق."></p>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-star"></i>
+                    <h3 data-lang-en="Exclusive Rewards" data-lang-ar="مكافآت حصرية"></h3>
+                    <p data-lang-en="Unlock bulk discounts and special offers. The more you buy, the more you save." data-lang-ar="احصل على خصومات للكميات وعروض خاصة. كلما اشتريت أكثر، وفرت أكثر."></p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
         <p>Sook Al Mina, Abu Dhabi</p>
         <p><a href="tel:+97100000000" data-lang-en="Phone: +971 00 000 0000" data-lang-ar="الهاتف: +971 00 000 0000"></a> | <a href="https://wa.me/971000000000" target="_blank">WhatsApp</a></p>
+        <button class="footer-btn" id="contact-us-btn" data-lang-en="Contact Us / Help" data-lang-ar="اتصل بنا / مساعدة"></button>
     </footer>
 
     <div class="modal-overlay" id="signin-modal">
@@ -307,7 +436,19 @@
                 </div>
                 <select id="delivery-time-select"><option value="asap">Delivery: ASAP</option><option value="schedule">Schedule</option></select>
                 <input type="datetime-local" id="delivery-schedule-input" style="display: none;">
-                <select><option value="cod">Cash on Delivery</option><option value="card">Credit Card</option></select>
+                <select id="payment-method-select">
+                    <option value="cod" data-lang-en="Cash on Delivery" data-lang-ar="الدفع عند الاستلام"></option>
+                    <option value="card" data-lang-en="Credit Card" data-lang-ar="بطاقة الائتمان"></option>
+                </select>
+                <div id="card-details-form">
+                    <input type="text" id="card-number-input" placeholder="Card Number">
+                    <input type="text" id="expiry-date-input" placeholder="MM / YY">
+                    <input type="text" id="cvc-input" placeholder="CVC">
+                </div>
+            </div>
+            <div class="cart-total">
+                <strong data-lang-en="Total:" data-lang-ar="المجموع:">Total:</strong>
+                <span id="cart-total-value">AED 0.00</span>
             </div>
             <button class="cart-checkout-btn" data-lang-en="Proceed to Checkout" data-lang-ar="المتابعة للدفع"></button>
         </div>
@@ -316,28 +457,32 @@
     <script>
     (() => {
         const products = [
-            { id: 1, name_en: "Apple", name_ar: "تفاح", price: 10.50, category: 'fruits', image: './apple.png', country_en: "USA", country_ar: "أمريكا", isHidden: false, isExotic: false, discount: 20 },
-            { id: 2, name_en: "Banana", name_ar: "موز", price: 8.00, category: 'fruits', image: './banana.png', country_en: "Ecuador", country_ar: "الإكوادور", isHidden: false, isExotic: false, discount: 0 },
-            { id: 3, name_en: "Orange", name_ar: "برتقال", price: 6.75, category: 'fruits', image: './orange.png', country_en: "Spain", country_ar: "إسبانيا", isHidden: false, isExotic: false, discount: 0 },
-            { id: 4, name_en: "Strawberry", name_ar: "فراولة", price: 25.00, category: 'fruits', image: './strawberry.png', country_en: "Netherlands", country_ar: "هولندا", isHidden: false, isExotic: false, discount: 0 },
-            { id: 6, name_en: "Dragon Fruit", name_ar: "فاكهة التنين", price: 35.00, category: 'fruits', image: './dragon-fruit.png', country_en: "Vietnam", country_ar: "فيتنام", isHidden: false, isExotic: true, discount: 0 },
-            { id: 7, name_en: "Mango", name_ar: "مانجو", price: 22.00, category: 'fruits', image: './mango.png', country_en: "India", country_ar: "الهند", isHidden: false, isExotic: true, discount: 15 },
-            { id: 8, name_en: "Pineapple", name_ar: "أناناس", price: 18.00, category: 'fruits', image: './pineapple.png', country_en: "Costa Rica", country_ar: "كوستاريكا", isHidden: false, isExotic: true, discount: 0 },
-            { id: 11, name_en: "Tomato", name_ar: "طماطم", price: 5.00, category: 'vegetables', image: './tomato.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0 },
-            { id: 12, name_en: "Carrot", name_ar: "جزر", price: 4.50, category: 'vegetables', image: './carrot.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0 },
-            { id: 15, name_en: "Organic Apple", name_ar: "تفاح عضوي", price: 18.00, category: 'organic_fruits', image: './organic-apple.png', country_en: "USA", country_ar: "أمريكا", isHidden: false, isExotic: false, discount: 0 },
-            { id: 17, name_en: "Organic Spinach", name_ar: "سبانخ عضوي", price: 20.00, category: 'organic_vegetables', image: './organic-spinach.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0 }
+            { id: 1, name_en: "Apple", name_ar: "تفاح", price: 10.50, category: 'fruits', image: './apple.png', country_en: "USA", country_ar: "أمريكا", isHidden: false, isExotic: false, discount: 20, unit: 'kg' },
+            { id: 2, name_en: "Banana", name_ar: "موز", price: 8.00, category: 'fruits', image: './banana.png', country_en: "Ecuador", country_ar: "الإكوادور", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 3, name_en: "Orange", name_ar: "برتقال", price: 6.75, category: 'fruits', image: './orange.png', country_en: "Spain", country_ar: "إسبانيا", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 4, name_en: "Strawberry", name_ar: "فراولة", price: 25.00, category: 'fruits', image: './strawberry.png', country_en: "Netherlands", country_ar: "هولندا", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 6, name_en: "Dragon Fruit", name_ar: "فاكهة التنين", price: 35.00, category: 'fruits', image: './dragon-fruit.png', country_en: "Vietnam", country_ar: "فيتنام", isHidden: false, isExotic: true, discount: 0, unit: 'kg' },
+            { id: 7, name_en: "Mango", name_ar: "مانجو", price: 22.00, category: 'fruits', image: './mango.png', country_en: "India", country_ar: "الهند", isHidden: false, isExotic: true, discount: 15, unit: 'kg' },
+            { id: 8, name_en: "Pineapple", name_ar: "أناناس", price: 18.00, category: 'fruits', image: './pineapple.png', country_en: "Costa Rica", country_ar: "كوستاريكا", isHidden: false, isExotic: true, discount: 0, unit: 'kg' },
+            { id: 11, name_en: "Tomato", name_ar: "طماطم", price: 5.00, category: 'vegetables', image: './tomato.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 12, name_en: "Carrot", name_ar: "جزر", price: 4.50, category: 'vegetables', image: './carrot.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 15, name_en: "Organic Apple", name_ar: "تفاح عضوي", price: 18.00, category: 'organic_fruits', image: './organic-apple.png', country_en: "USA", country_ar: "أمريكا", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 17, name_en: "Organic Spinach", name_ar: "سبانخ عضوي", price: 20.00, category: 'organic_vegetables', image: './organic-spinach.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0, unit: 'kg' },
+            { id: 18, name_en: "Mint", name_ar: "نعناع", price: 3.00, category: 'herbs_and_greens', image: './mint.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0, unit: 'bunch', notes_en: 'Aromatic and refreshing, perfect for teas and garnishes.', notes_ar: 'عطري ومنعش، مثالي للشاي والتزيين.' },
+            { id: 19, name_en: "Organic Mint", name_ar: "نعناع عضوي", price: 5.50, category: 'organic_herbs_and_greens', image: './organic-mint.png', country_en: "Local", country_ar: "محلي", isHidden: false, isExotic: false, discount: 0, unit: 'bunch', notes_en: 'Certified organic mint with a pure, intense flavor.', notes_ar: 'نعناع عضوي معتمد بنكهة نقية وقوية.' }
         ];
         const faqData = [ { q_en: "What are your delivery hours?", q_ar: "ما هي ساعات التوصيل؟", a_en: "7 AM – 9 PM, every day. Early birds and late cooks are both welcome.", a_ar: "7 صباحًا - 9 مساءً، كل يوم. نرحب بالجميع في الصباح الباكر والمساء المتأخر." },{ q_en: "How fast do you deliver?", q_ar: "ما مدى سرعة التوصيل؟", a_en: "We aim to be quick. If we’re 15 minutes late, your order is free — we dislike waiting too.", a_ar: "نهدف إلى أن نكون سريعين. إذا تأخرنا 15 دقيقة، فطلبك مجاني — نحن لا نحب الانتظار أيضًا." },{ q_en: "Do you deliver outside Abu Dhabi?", q_ar: "هل توصلون خارج أبوظبي؟", a_en: "Not yet. We’re focused on doing Abu Dhabi perfectly first.", a_ar: "ليس بعد. نركز على إتقان الخدمة في أبوظبي أولاً." },{ q_en: "Is there a minimum order?", q_ar: "هل يوجد حد أدنى للطلب؟", a_en: "Even one apple. Cravings are valid.", a_ar: "حتى لو تفاحة واحدة. الرغبات مبررة." },{ q_en: "Can I schedule delivery?", q_ar: "هل يمكنني جدولة التوصيل؟", a_en: "Yes — pick ASAP, tomorrow morning, or a custom time from the cart.", a_ar: "نعم — اختر التوصيل الفوري، أو صباح الغد، أو وقت مخصص من السلة." },{ q_en: "Are prices the same as in-store?", q_ar: "هل الأسعار نفسها في المتجر؟", a_en: "Yes. No markup surprises.", a_ar: "نعم. لا توجد زيادات مفاجئة في الأسعار." },{ q_en: "Which payment methods do you accept?", q_ar: "ما هي طرق الدفع التي تقبلونها؟", a_en: "Cash on delivery or card. (Online payments coming soon.)", a_ar: "الدفع عند الاستلام أو بالبطاقة. (الدفع عبر الإنترنت قريبًا)." },{ q_en: "Do you offer bulk discounts?", q_ar: "هل تقدمون خصومات على الكميات الكبيرة؟", a_en: "Yes — up to 20% on larger orders. Ask us in chat for details.", a_ar: "نعم — خصم يصل إلى 20% على الطلبات الكبيرة. اسألنا في المحادثة للتفاصيل." },{ q_en: "How fresh is the produce?", q_ar: "ما مدى نضارة المنتجات؟", a_en: "Brought in daily. If it’s not fresh enough for our own kitchens, it doesn’t make the cut.", a_ar: "تصلنا يوميًا. إذا لم تكن طازجة بما يكفي لمطابخنا، فلن نبيعها." },{ q_en: "Where do you source from?", q_ar: "من أين تستوردون المنتجات؟", a_en: "Trusted farms locally and abroad — picked for flavor first, not just looks.", a_ar: "من مزارع موثوقة محليًا وخارجيًا — نختارها بناءً على النكهة أولاً، وليس المظهر فقط." },{ q_en: "Do you offer packaging options?", q_ar: "هل توفرون خيارات تغليف؟", a_en: "Choose packaged or unpackaged in the cart.", a_ar: "اختر مغلف أو غير مغلف في السلة." },{ q_en: "Can I request ripeness?", q_ar: "هل يمكنني طلب درجة النضج؟", a_en: "Absolutely — use the ripeness slider or leave a note: green bananas today, smoothie-ready tomorrow.", a_ar: "بالتأكيد — استخدم شريط النضج أو اترك ملاحظة: موز أخضر اليوم، وجاهز للعصير غدًا." },{ q_en: "Are the organic items certified?", q_ar: "هل المنتجات العضوية معتمدة؟", a_en: "Yes — organic items are certified and labeled in their product cards.", a_ar: "نعم — المنتجات العضوية معتمدة ومميزة في بطاقات المنتجات." },{ q_en: "Organic vs regular — what’s the difference?", q_ar: "عضوي مقابل عادي — ما الفرق؟", a_en: "Organic avoids synthetic pesticides and follows strict standards. We stock premium quality across both.", a_ar: "العضوي يتجنب المبيدات الصناعية ويتبع معايير صارمة. نحن نقدم جودة ممتازة في كليهما." },{ q_en: "Why can organic be pricier?", q_ar: "لماذا يمكن أن يكون العضوي أغلى؟", a_en: "Certification, careful farming, and smaller yields — your body notices the difference.", a_ar: "الشهادات، الزراعة الدقيقة، والمحاصيل الأقل — جسمك يلاحظ الفرق." },{ q_en: "What if an item is out of stock?", q_ar: "ماذا لو نفد منتج ما؟", a_en: "It’s rare. We’ll notify you and restock by the next day.", a_ar: "هذا نادر. سنبلغك ونعيد توفيره في اليوم التالي." },{ q_en: "Can I edit or cancel my order?", q_ar: "هل يمكنني تعديل أو إلغاء طلبي؟", a_en: "Yes — use the cart before placing the order, or message us right after for quick changes.", a_ar: "نعم — استخدم السلة قبل إتمام الطلب، أو راسلنا فورًا لإجراء تغييرات سريعة." },{ q_en: "How do you handle hygiene?", q_ar: "كيف تتعاملون مع النظافة؟", a_en: "Gloves, clean stations, and sealed packaging. Freshness without the fuss.", a_ar: "قفازات، محطات نظيفة، وتغليف محكم. نضارة بلا عناء." },{ q_en: "Eco-friendly packaging?", q_ar: "هل التغليف صديق للبيئة؟", a_en: "In progress — we’re testing options that protect produce and the planet.", a_ar: "قيد التنفيذ — نحن نختبر خيارات تحمي المنتج والكوكب." },{ q_en: "Can I tip the driver?", q_ar: "هل يمكنني إعطاء إكرامية للسائق؟", a_en: "Totally optional — and always appreciated. A friendly thank-you works too. 😊", a_ar: "اختياري تمامًا — ومقدر دائمًا. شكرًا وديًا يكفي أيضًا. 😊" }];
         const categories = {
             fruits: { en: "Fruits", ar: "فواكه" }, vegetables: { en: "Vegetables", ar: "خضروات" },
-            organic_fruits: { en: "Organic Fruits", ar: "فواكه عضوية" }, organic_vegetables: { en: "Organic Vegetables", ar: "خضروات عضوية" }
+            organic_fruits: { en: "Organic Fruits", ar: "فواكه عضوية" }, organic_vegetables: { en: "Organic Vegetables", ar: "خضروات عضوية" },
+            herbs_and_greens: { en: "Herbs and Greens", ar: "أعشاب وخضروات ورقية" },
+            organic_herbs_and_greens: { en: "Organic Herbs and Greens", ar: "أعشاب وخضروات ورقية عضوية" }
         };
         let cart = [];
         let currentLang = 'en';
         let isEditor = false;
-        let carouselIndex = 0;
         let carouselInterval;
+        let carouselIndex = 0;
 
         const DOMElements = { body: document.body, langToggleBtn: document.getElementById('lang-toggle-btn'), signinBtn: document.getElementById('signin-btn-main'), cartBtn: document.getElementById('cart-btn-main'), signinModal: document.getElementById('signin-modal'), reviewModal: document.getElementById('review-modal'), cartPanel: document.getElementById('cart-panel'), addReviewBtn: document.getElementById('add-review-btn'), productsContainer: document.getElementById('product-categories-container'), exoticsTrack: document.getElementById('exotics-carousel-track'), faqContainer: document.getElementById('faq-container'), cartItemsContainer: document.getElementById('cart-items-container'), cartBadge: document.getElementById('cart-badge'), searchBar: document.getElementById('search-bar'), addProductForm: document.getElementById('add-product-form'), aboutUsContent: document.getElementById('about-us-content'), aboutUsText: document.querySelector('#about-us-content p') };
 
@@ -357,43 +502,46 @@
                             <div class="product-grid">
                                 ${filteredProducts.map(p => {
                                     const priceHTML = p.discount > 0
-                                        ? `
-                                            <span class="discount-tag">${p.discount}% OFF</span>
-                                            <span class="original-price">AED ${p.price.toFixed(2)}</span>
-                                            <span class="discounted-price">AED ${(p.price * (1 - p.discount / 100)).toFixed(2)} / kg</span>
-                                        `
-                                        : `AED <span class="price-value">${p.price.toFixed(2)}</span> / kg`;
+                                        ? `<span class="discount-tag">${p.discount}% OFF</span> <span class="original-price">AED ${p.price.toFixed(2)}</span> <span class="discounted-price">AED ${(p.price * (1 - p.discount / 100)).toFixed(2)} / ${p.unit}</span>`
+                                        : `AED <span class="price-value">${p.price.toFixed(2)}</span> / ${p.unit}`;
+
+                                    const initialQuantity = p.unit === 'kg' ? `0.25 ${p.unit}` : `1 ${p.unit}`;
 
                                     return `
                                 <div class="product-card" data-id="${p.id}" data-hidden="${p.isHidden}">
-                                    <img src="${p.image}" alt="${p.name_en}">
-                                    <h3 class="product-name" data-lang-en="${p.name_en}" data-lang-ar="${p.name_ar}"></h3>
-                                    <div class="product-price">${priceHTML}</div>
-                                    <p class="product-origin" data-lang-en="${p.country_en}" data-lang-ar="${p.country_ar}"></p>
-                                    <div class="product-details-expandable">
-                                        <div class="product-controls">
-                                            <div class="control-group">
-                                                <label data-lang-en="Weight" data-lang-ar="الوزن"></label>
-                                                <div class="weight-control">
-                                                    <button class="weight-btn minus-btn" aria-label="Decrease weight">-</button>
-                                                    <span class="weight-value">0.25 kg</span>
-                                                    <button class="weight-btn plus-btn" aria-label="Increase weight">+</button>
+                                    <div class="product-card-inner">
+                                        <div class="product-card-front">
+                                            <button class="notes-btn" aria-label="Show notes"><i class="fas fa-exclamation"></i></button>
+                                            <img src="${p.image}" alt="${p.name_en}">
+                                            <h3 class="product-name" data-lang-en="${p.name_en}" data-lang-ar="${p.name_ar}"></h3>
+                                            <div class="product-price">${priceHTML}</div>
+                                            <p class="product-origin" data-lang-en="${p.country_en}" data-lang-ar="${p.country_ar}"></p>
+                                            <div class="product-details-expandable">
+                                                <div class="product-controls">
+                                                    <div class="control-group">
+                                                        <div class="weight-control">
+                                                            <button class="weight-btn minus-btn" aria-label="Decrease weight">-</button>
+                                                            <span class="weight-value">${initialQuantity}</span>
+                                                            <button class="weight-btn plus-btn" aria-label="Increase weight">+</button>
+                                                        </div>
+                                                    </div>
                                                 </div>
+                                                <button class="add-to-cart-btn" data-lang-en="Add to Cart" data-lang-ar="أضف إلى السلة"></button>
                                             </div>
                                         </div>
-                                        <button class="add-to-cart-btn" data-lang-en="Add to Cart" data-lang-ar="أضف إلى السلة"></button>
-                                    </div>
-                                    <div class="editor-controls">
-                                        <button class="editor-btn toggle-visibility-btn" data-lang-en="Toggle Hide" data-lang-ar="إخفاء/إظهار"></button>
-                                        <div class="exotic-toggle-control">
-                                            <label for="exotic-toggle-${p.id}" data-lang-en="Exotic" data-lang-ar="غريب"></label>
-                                            <input type="checkbox" class="exotic-toggle" id="exotic-toggle-${p.id}" ${p.isExotic ? 'checked' : ''}>
-                                        </div>
-                                        <div class="editor-control-group">
-                                            <label data-lang-en="Edit Origin (EN)" data-lang-ar="تعديل المصدر (EN)"></label>
-                                            <input type="text" class="origin-en-editor" value="${p.country_en}" data-id="${p.id}">
-                                            <label data-lang-en="Edit Origin (AR)" data-lang-ar="تعديل المصدر (AR)"></label>
-                                            <input type="text" class="origin-ar-editor" value="${p.country_ar}" data-id="${p.id}">
+                                        <div class="product-card-back">
+                                            <button class="flip-btn back" aria-label="Flip back"><i class="fas fa-arrow-left"></i></button>
+                                            <h4 data-lang-en="Fun Fact" data-lang-ar="حقيقة ممتعة"></h4>
+                                            <p class="product-notes-text" data-lang-en="${p.notes_en || ''}" data-lang-ar="${p.notes_ar || ''}"></p>
+                                            <div class="editor-controls">
+                                                <div class="editor-control-group">
+                                                    <label data-lang-en="Edit Note (EN)" data-lang-ar="تعديل الملاحظة (EN)"></label>
+                                                    <textarea class="notes-en-editor">${p.notes_en || ''}</textarea>
+                                                    <label data-lang-en="Edit Note (AR)" data-lang-ar="تعديل الملاحظة (AR)"></label>
+                                                    <textarea class="notes-ar-editor">${p.notes_ar || ''}</textarea>
+                                                    <button class="editor-btn save-notes-btn" data-lang-en="Save Notes" data-lang-ar="حفظ الملاحظات"></button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>`}).join('')}
@@ -403,14 +551,61 @@
                 });
                 utils.updateTexts();
             },
-            exotics: () => { DOMElements.exoticsTrack.innerHTML = products.filter(p => p.isExotic && !p.isHidden).map(p => `<div class="carousel-item" data-id="${p.id}"><img src="${p.image}"><p data-lang-en="${p.name_en}" data-lang-ar="${p.name_ar}"></p></div>`).join(''); utils.updateCarouselTransform(); utils.updateTexts(); },
+            exotics: () => {
+                const exoticProducts = products.filter(p => p.isExotic && !p.isHidden);
+                if (exoticProducts.length === 0) {
+                    DOMElements.exoticsTrack.innerHTML = '';
+                    return;
+                }
+
+                // To make the loop appear seamless, we need enough items to fill the view twice over.
+                const minItems = 10;
+                let displayList = [...exoticProducts];
+                while (displayList.length > 0 && displayList.length < minItems) {
+                    displayList = displayList.concat(exoticProducts);
+                }
+
+                // Render the base list, then clone it for the seamless transition
+                DOMElements.exoticsTrack.innerHTML = displayList.map(p => `<div class="carousel-item" data-id="${p.id}"><img src="${p.image}"><p data-lang-en="${p.name_en}" data-lang-ar="${p.name_ar}"></p></div>`).join('');
+                const originalItems = Array.from(DOMElements.exoticsTrack.children);
+                originalItems.forEach(item => DOMElements.exoticsTrack.appendChild(item.cloneNode(true)));
+
+                utils.updateTexts();
+                handlers.initializeCarousel(originalItems.length);
+            },
             faqs: () => { DOMElements.faqContainer.innerHTML = faqData.map(f => `<div class="faq-item"><div class="faq-question"><span data-lang-en="${f.q_en}" data-lang-ar="${f.q_ar}"></span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p data-lang-en="${f.a_en}" data-lang-ar="${f.a_ar}"></p></div></div>`).join(''); utils.updateTexts(); },
-            cart: () => { if (cart.length === 0) DOMElements.cartItemsContainer.innerHTML = `<p class="cart-empty-msg" data-lang-en="Your cart is empty." data-lang-ar="سلتك فارغة."></p>`; else DOMElements.cartItemsContainer.innerHTML = cart.map((item, index) => { const p = products.find(prod => prod.id === item.id); return `<div class="cart-item"><img src="${p.image}"><div class="cart-item-details"><p><strong>${p['name_'+currentLang]}</strong></p><p>${item.weight.toFixed(2)} kg</p></div><i class="fas fa-trash-alt cart-item-remove" data-index="${index}"></i></div>`; }).join(''); DOMElements.cartBadge.textContent = cart.length; utils.updateTexts(); }
+            cart: () => {
+                if (cart.length === 0) {
+                    DOMElements.cartItemsContainer.innerHTML = `<p class="cart-empty-msg" data-lang-en="Your cart is empty." data-lang-ar="سلتك فارغة."></p>`;
+                } else {
+                    DOMElements.cartItemsContainer.innerHTML = cart.map((item, index) => {
+                        const p = products.find(prod => prod.id === item.id);
+                        const displayQuantity = p.unit === 'kg' ? `${item.quantity.toFixed(2)} kg` : `${item.quantity} ${p.unit}${item.quantity > 1 ? 's' : ''}`;
+                        return `<div class="cart-item"><img src="${p.image}"><div class="cart-item-details"><p><strong>${p['name_'+currentLang]}</strong></p><p>${displayQuantity}</p></div><i class="fas fa-trash-alt cart-item-remove" data-index="${index}"></i></div>`;
+                    }).join('');
+                }
+
+                let total = 0;
+                cart.forEach(item => {
+                    const product = products.find(p => p.id === item.id);
+                    if (product) {
+                        const price = product.discount > 0 ? (product.price * (1 - product.discount / 100)) : product.price;
+                        total += price * item.quantity;
+                    }
+                });
+
+                const totalEl = document.getElementById('cart-total-value');
+                if (totalEl) {
+                    totalEl.textContent = `AED ${total.toFixed(2)}`;
+                }
+
+                DOMElements.cartBadge.textContent = cart.length;
+                utils.updateTexts();
+            }
         };
 
         const utils = {
-            updateTexts: () => { document.documentElement.lang = currentLang; document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-lang-en]').forEach(el => { el.textContent = el.getAttribute(`data-lang-${currentLang}`); }); document.querySelectorAll('[data-lang-en-placeholder]').forEach(el => { el.placeholder = el.getAttribute(`data-lang-${currentLang}-placeholder`); }); },
-            updateCarouselTransform: () => { const itemWidth = DOMElements.exoticsTrack.querySelector('.carousel-item')?.offsetWidth || 0; DOMElements.exoticsTrack.style.transform = `translateX(-${carouselIndex * itemWidth}px)`; }
+            updateTexts: () => { document.documentElement.lang = currentLang; document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-lang-en]').forEach(el => { el.textContent = el.getAttribute(`data-lang-${currentLang}`); }); document.querySelectorAll('[data-lang-en-placeholder]').forEach(el => { el.placeholder = el.getAttribute(`data-lang-${currentLang}-placeholder`); }); }
         };
 
         const handlers = {
@@ -420,43 +615,143 @@
                 if (header) {
                     header.classList.toggle('active');
                     const grid = header.nextElementSibling;
-                    // Simple display toggle instead of height animation
                     grid.style.display = grid.style.display === 'block' ? 'none' : 'block';
                     return;
                 }
                 const card = e.target.closest('.product-card');
                 if (!card) return;
                 const product = products.find(p => p.id === parseInt(card.dataset.id));
+                if (e.target.closest('.notes-btn, .flip-btn')) {
+                    card.classList.toggle('is-flipped');
+                    return;
+                }
+                if (e.target.closest('.product-card-back')) {
+                    // Clicks on the back of the card should not expand/collapse the details
+                    if (e.target.matches('.save-notes-btn')) {
+                        product.notes_en = card.querySelector('.notes-en-editor').value;
+                        product.notes_ar = card.querySelector('.notes-ar-editor').value;
+                        // No full re-render, just update the text on the back
+                        const notesText = card.querySelector('.product-notes-text');
+                        notesText.setAttribute('data-lang-en', product.notes_en);
+                        notesText.setAttribute('data-lang-ar', product.notes_ar);
+                        utils.updateTexts();
+                        card.classList.remove('is-flipped'); // Flip back after saving
+                    }
+                    return;
+                }
+
                 if (!e.target.closest('.product-details-expandable, .editor-controls, .weight-btn, .add-to-cart-btn')) {
                     const isCurrentlyExpanded = card.classList.contains('expanded');
-
-                    // If we are clicking a card that is not expanded, collapse any other card that might be open
                     if (!isCurrentlyExpanded) {
                         const currentlyExpandedCard = document.querySelector('.product-card.expanded');
                         if (currentlyExpandedCard) {
                             currentlyExpandedCard.classList.remove('expanded');
                         }
                     }
-
-                    // Toggle the clicked card
                     card.classList.toggle('expanded');
-
-                    // No need to update grid height anymore since we are not using max-height animation
                     return;
                 }
-                if (e.target.matches('.plus-btn, .minus-btn')) { const wEl = card.querySelector('.weight-value'); let w = parseFloat(wEl.textContent); w += e.target.matches('.plus-btn') ? 0.25 : -0.25; wEl.textContent = `${Math.max(0.25, w).toFixed(2)} kg`; }
-                else if (e.target.matches('.add-to-cart-btn')) { cart.push({ id: product.id, weight: parseFloat(card.querySelector('.weight-value').textContent) }); render.cart(); }
-                else if (e.target.matches('.toggle-visibility-btn')) { product.isHidden = !product.isHidden; card.dataset.hidden = product.isHidden; render.exotics(); render.products(DOMElements.searchBar.value); }
+                if (e.target.matches('.plus-btn, .minus-btn')) {
+                    const wEl = card.querySelector('.weight-value');
+                    let quantity = parseFloat(wEl.textContent);
+                    const isKg = product.unit === 'kg';
+                    const step = isKg ? 0.25 : 1;
+                    const min = isKg ? 0.25 : 1;
+
+                    quantity += e.target.matches('.plus-btn') ? step : -step;
+                    quantity = Math.max(min, quantity);
+
+                    wEl.textContent = isKg ? `${quantity.toFixed(2)} kg` : `${quantity} ${product.unit}${quantity > 1 ? 's' : ''}`;
+                }
+                else if (e.target.matches('.add-to-cart-btn')) {
+                    cart.push({ id: product.id, quantity: parseFloat(card.querySelector('.weight-value').textContent) });
+                    render.cart();
+                }
+                else if (e.target.matches('.toggle-visibility-btn')) {
+                    product.isHidden = !product.isHidden;
+                    card.dataset.hidden = product.isHidden;
+                    render.exotics(); // This is fast and doesn't cause a major jump
+                }
                 else if (e.target.matches('.exotic-toggle')) { product.isExotic = e.target.checked; render.exotics(); }
                 else if (e.target.matches('.origin-en-editor')) { product.country_en = e.target.value; render.products(DOMElements.searchBar.value); }
                 else if (e.target.matches('.origin-ar-editor')) { product.country_ar = e.target.value; render.products(DOMElements.searchBar.value); }
             },
             faqToggle: e => { const q = e.target.closest('.faq-question'); if(q) { q.classList.toggle('active'); const a = q.nextElementSibling; a.style.maxHeight = a.style.maxHeight ? null : `${a.scrollHeight}px`; } },
-            submitAddProduct: e => { e.preventDefault(); const fd = new FormData(e.target); const img = fd.get('image'); products.push({ id: Date.now(), name_en: fd.get('name_en'), name_ar: fd.get('name_ar'), country_en: fd.get('country_en'), country_ar: fd.get('country_ar'), price: parseFloat(fd.get('price')), category: fd.get('category'), image: img && img.name ? URL.createObjectURL(img) : `https://placehold.co/400x360/eee/333/png?text=${fd.get('name_en').replace(' ','+')}`, isHidden: false, isExotic: false, discount: parseFloat(fd.get('discount')) || 0 }); render.products(DOMElements.searchBar.value); const fb = document.getElementById('add-product-feedback'); fb.textContent = `"${fd.get('name_en')}" added!`; setTimeout(() => fb.textContent = '', 3000); e.target.reset(); },
+            submitAddProduct: e => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const category = fd.get('category');
+                const isHerb = category === 'herbs_and_greens' || category === 'organic_herbs_and_greens';
+                const unit = isHerb ? fd.get('unit') : 'kg';
+                const img = fd.get('image');
+
+                products.push({
+                    id: Date.now(),
+                    name_en: fd.get('name_en'), name_ar: fd.get('name_ar'),
+                    country_en: fd.get('country_en'), country_ar: fd.get('country_ar'),
+                    price: parseFloat(fd.get('price')),
+                    category: category,
+                    image: img && img.name ? URL.createObjectURL(img) : `https://placehold.co/400x360/eee/333/png?text=${fd.get('name_en').replace(' ','+')}`,
+                    isHidden: false, isExotic: false,
+                    discount: parseFloat(fd.get('discount')) || 0,
+                    unit: unit
+                });
+
+                render.products(DOMElements.searchBar.value);
+                const fb = document.getElementById('add-product-feedback');
+                fb.textContent = `"${fd.get('name_en')}" added!`;
+                setTimeout(() => fb.textContent = '', 3000);
+                e.target.reset();
+                document.getElementById('unit-form-group').style.display = 'none';
+            },
             // FIX: Made sign-in check more robust by trimming whitespace
-            submitSignIn: e => { e.preventDefault(); const email = e.target.elements['signin-email'].value.trim(); const password = e.target.elements['signin-password'].value.trim(); if (email === 'bob.samadd@gmail.com' && password === '70479845i') { isEditor = true; DOMElements.body.classList.add('editor-mode'); DOMElements.signinModal.classList.remove('active'); document.getElementById('signin-error').style.display = 'none'; } else { document.getElementById('signin-error').style.display = 'block'; } },
+            submitSignIn: e => {
+                e.preventDefault();
+                const email = e.target.elements['signin-email'].value.trim();
+                const password = e.target.elements['signin-password'].value.trim();
+                if (email === 'bob.samadd@gmail.com' && password === '70479845i') {
+                    isEditor = true;
+                    DOMElements.body.classList.add('editor-mode');
+                    DOMElements.signinModal.classList.remove('active');
+                    DOMElements.signinBtn.setAttribute('data-lang-en', 'Sign Out');
+                    DOMElements.signinBtn.setAttribute('data-lang-ar', 'خروج');
+                    document.getElementById('signin-error').style.display = 'none';
+                    utils.updateTexts();
+                } else {
+                    document.getElementById('signin-error').style.display = 'block';
+                }
+            },
+            handleAuthAction: () => {
+                if (isEditor) {
+                    isEditor = false;
+                    DOMElements.body.classList.remove('editor-mode');
+                    DOMElements.signinBtn.setAttribute('data-lang-en', 'Sign In');
+                    DOMElements.signinBtn.setAttribute('data-lang-ar', 'تسجيل الدخول');
+                    utils.updateTexts();
+                } else {
+                    DOMElements.signinModal.classList.add('active');
+                }
+            },
+            initializeCarousel: (originalItemCount) => {
+                const track = DOMElements.exoticsTrack;
+                const itemWidth = track.querySelector('.carousel-item')?.offsetWidth || 0;
+
+                if (carouselInterval) clearInterval(carouselInterval);
+                carouselInterval = setInterval(() => {
+                    carouselIndex++;
+                    track.style.transition = 'transform 0.7s ease-in-out';
+                    track.style.transform = `translateX(-${carouselIndex * itemWidth}px)`;
+
+                    if (carouselIndex === originalItemCount) {
+                        setTimeout(() => {
+                            track.style.transition = 'none';
+                            carouselIndex = 0;
+                            track.style.transform = 'translateX(0)';
+                        }, 700);
+                    }
+                }, 2000); // Slide every 2 seconds
+            },
             submitReview: e => { e.preventDefault(); const fb = document.getElementById('review-feedback'); fb.style.display = 'block'; setTimeout(() => { fb.style.display = 'none'; DOMElements.reviewModal.classList.remove('active'); e.target.reset(); }, 2000); },
-            carouselNavigate: (direction) => { const track = DOMElements.exoticsTrack; const items = track.children; if (items.length === 0) return; carouselIndex = (carouselIndex + direction + items.length) % items.length; utils.updateCarouselTransform(); },
             exoticClick: e => {
                 const item = e.target.closest('.carousel-item');
                 if (!item) return;
@@ -465,14 +760,15 @@
                 if (!targetCard) return;
                 const productGrid = targetCard.closest('.product-grid');
                 const header = productGrid.previousElementSibling;
-                if (!header.classList.contains('active')) { header.click(); }
+                if (!header.classList.contains('active')) {
+                    header.click();
+                }
                 setTimeout(() => {
                     targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     targetCard.classList.add('highlight');
                     setTimeout(() => targetCard.classList.remove('highlight'), 2500);
-                }, 300);
-            },
-            resetCarouselInterval: () => { clearInterval(carouselInterval); carouselInterval = setInterval(() => handlers.carouselNavigate(1), 3000); }
+                }, 50); // Reduced delay as there's no slide animation
+            }
         };
 
         try {
@@ -484,24 +780,64 @@
             DOMElements.faqContainer.addEventListener('click', handlers.faqToggle);
             DOMElements.cartItemsContainer.addEventListener('click', e => { if (e.target.matches('.cart-item-remove')) { cart.splice(parseInt(e.target.dataset.index), 1); render.cart(); } });
             DOMElements.langToggleBtn.addEventListener('click', handlers.toggleLanguage);
-            DOMElements.signinBtn.addEventListener('click', () => DOMElements.signinModal.classList.add('active'));
+            DOMElements.signinBtn.addEventListener('click', handlers.handleAuthAction);
             DOMElements.cartBtn.addEventListener('click', () => DOMElements.cartPanel.classList.add('active'));
             DOMElements.addReviewBtn.addEventListener('click', () => DOMElements.reviewModal.classList.add('active'));
             DOMElements.searchBar.addEventListener('input', e => render.products(e.target.value));
             document.querySelectorAll('.close-modal, .close-cart').forEach(btn => btn.addEventListener('click', () => { DOMElements.signinModal.classList.remove('active'); DOMElements.reviewModal.classList.remove('active'); DOMElements.cartPanel.classList.remove('active'); }));
             DOMElements.addProductForm.addEventListener('submit', handlers.submitAddProduct);
+            DOMElements.addProductForm.category.addEventListener('change', e => {
+                const unitGroup = document.getElementById('unit-form-group');
+                const selectedCategory = e.target.value;
+                if (selectedCategory === 'herbs_and_greens' || selectedCategory === 'organic_herbs_and_greens') {
+                    unitGroup.style.display = 'block';
+                } else {
+                    unitGroup.style.display = 'none';
+                }
+            });
             document.getElementById('signin-form').addEventListener('submit', handlers.submitSignIn);
             document.getElementById('review-form').addEventListener('submit', handlers.submitReview);
             document.getElementById('delivery-time-select').addEventListener('change', e => { document.getElementById('delivery-schedule-input').style.display = e.target.value === 'schedule' ? 'block' : 'none'; });
             document.getElementById('gps-location-btn').addEventListener('click', () => { document.getElementById('delivery-address-input').value = 'Sook Al Mina, Abu Dhabi (via GPS)'; });
             document.getElementById('about-us-toggle').addEventListener('click', (e) => { const header = e.currentTarget; const content = document.getElementById('about-us-content'); header.classList.toggle('active'); content.style.maxHeight = content.style.maxHeight ? null : `${content.scrollHeight}px`; });
+            document.getElementById('shop-the-harvest-btn').addEventListener('click', () => {
+                document.getElementById('search-bar').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // --- Credit Card Form Logic ---
+            document.getElementById('payment-method-select').addEventListener('change', e => {
+                document.getElementById('card-details-form').style.display = e.target.value === 'card' ? 'grid' : 'none';
+            });
+            document.getElementById('card-number-input').addEventListener('input', e => {
+                e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+            });
+            document.getElementById('expiry-date-input').addEventListener('input', e => {
+                let value = e.target.value.replace(/[^\d]/g, '');
+                if (value.length > 2) {
+                    value = value.slice(0, 2) + ' / ' + value.slice(2, 4);
+                }
+                e.target.value = value;
+            });
+            document.querySelector('.cart-checkout-btn').addEventListener('click', e => {
+                if (document.getElementById('payment-method-select').value === 'card') {
+                    const btn = e.target;
+                    btn.textContent = 'Processing...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.textContent = 'Order Confirmed!';
+                        btn.style.backgroundColor = 'var(--primary-green)';
+                    }, 2000);
+                    setTimeout(() => {
+                        // Reset button after a while
+                        btn.textContent = 'Proceed to Checkout';
+                        btn.style.backgroundColor = 'var(--dark-green)';
+                        btn.disabled = false;
+                        utils.updateTexts();
+                    }, 5000);
+                }
+            });
             DOMElements.exoticsTrack.addEventListener('click', handlers.exoticClick);
-            document.querySelector('.exotics-carousel').addEventListener('mouseenter', () => clearInterval(carouselInterval));
-            document.querySelector('.exotics-carousel').addEventListener('mouseleave', handlers.resetCarouselInterval);
-            document.querySelector('.carousel-arrow.prev').addEventListener('click', () => { handlers.carouselNavigate(-1); handlers.resetCarouselInterval(); });
-            document.querySelector('.carousel-arrow.next').addEventListener('click', () => { handlers.carouselNavigate(1); handlers.resetCarouselInterval(); });
             utils.updateTexts();
-            handlers.resetCarouselInterval();
         } catch (error) { console.error("Critical error during initialization:", error); document.body.innerHTML = '<h1>Oops! Something went wrong.</h1><p>Please check the browser console for details.</p>'; }
     })();
     </script>
