@@ -1,14 +1,12 @@
 (() => {
-// IMPORTANT: Replace with your own Firebase project configuration.
-// You can get this from the Firebase console for your web app.
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
-  measurementId: "YOUR_MEASUREMENT_ID"
+  apiKey: "AIzaSyBfgw8z99MYfoAxU-2XN7UJ3lvV6r1I_d8",
+  authDomain: "al-rashid-store.firebaseapp.com",
+  projectId: "al-rashid-store",
+  storageBucket: "al-rashid-store.firebasestorage.app",
+  messagingSenderId: "950663539361",
+  appId: "1:950663539361:web:4628d2074322dbd88b9ee0",
+  measurementId: "G-MNCD4TBGMY"
 };
 
     // IMPORTANT: Replace this with the actual Firebase UID of the admin user.
